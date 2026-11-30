@@ -62,9 +62,9 @@ export default function Hero() {
           <img
             src="/images/Mel.png"
             alt="Melina Noelia Lentini"
-            className="w-32 h-32 rounded-2xl object-cover border border-fuchsia-500/40 shadow-xl shadow-fuchsia-500/10"
+            className="w-32 h-32 rounded-full object-cover border border-fuchsia-500/40 shadow-xl shadow-fuchsia-500/10"
           />
-          <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-fuchsia-500 border-2 border-gray-950" />
+          <div className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-fuchsia-500 border-2 border-gray-950" />
         </div>
 
         {/* Name */}
