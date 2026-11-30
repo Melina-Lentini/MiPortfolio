@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
-import { Mail, Linkedin, MapPin, ExternalLink, Briefcase, FileDown } from 'lucide-react';
+import { Mail, Linkedin, MapPin, ExternalLink, Briefcase } from 'lucide-react';
 
 function useVisible() {
   const ref = useRef<HTMLElement>(null);
@@ -85,7 +85,7 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6">
+        <div className="grid lg:grid-cols-2 gap-6 items-start">
           {/* Contact info */}
           <div
             className={`space-y-4 transition-all duration-700 delay-100 ${
@@ -123,47 +123,22 @@ export default function Contact() {
             ))}
           </div>
 
-          {/* Direct action + Comunidades */}
+          {/* Comunidades */}
           <div
-            className={`space-y-4 transition-all duration-700 delay-200 ${
+            className={`transition-all duration-700 delay-200 ${
               visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
           >
-            <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6">
-              <h3 className="text-white font-semibold mb-2">Contacto directo</h3>
-              <p className="text-gray-300 text-sm leading-relaxed mb-5">
-                Si querés conversar sobre una búsqueda laboral, una consultoría o una alianza, podés escribirme por
-                correo o conectarnos por LinkedIn.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href="mailto:melina.lentini@icloud.com"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-fuchsia-500 hover:bg-fuchsia-400 text-white font-medium text-sm transition-all duration-200 shadow-lg shadow-fuchsia-500/20"
-                >
-                  <Mail size={15} />
-                  Escribir por mail
-                </a>
-                <a
-                  href="/CV_MelinaLentini.pdf"
-                  download
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 font-medium text-sm transition-colors"
-                >
-                  <FileDown size={15} />
-                  Descargar CV
-                </a>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-gray-900/50 border border-gray-800">
-              <p className="text-xs font-mono text-gray-400 uppercase tracking-wider mb-3">Comunidades & Enlaces</p>
-              <div className="space-y-2.5">
+            <div className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800">
+              <p className="text-xs font-mono text-gray-400 uppercase tracking-wider mb-4">Comunidades & Enlaces</p>
+              <div className="space-y-3">
                 {communityAndProfiles.map((p) => (
                   <a
                     key={p.label}
                     href={p.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:-translate-y-0.5 group ${colorMap[p.color]}`}
+                    className={`flex items-center gap-3 p-3.5 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 group ${colorMap[p.color]}`}
                   >
                     <span className="px-2 py-0.5 text-xs font-mono rounded font-bold">{p.badge}</span>
                     <span className="text-sm text-gray-200 group-hover:text-white transition-colors">{p.label}</span>
