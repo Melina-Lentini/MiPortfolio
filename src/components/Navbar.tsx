@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Shield } from 'lucide-react';
+import { Menu, X, Briefcase } from 'lucide-react';
 
 const links = [
   { label: 'Inicio', href: '#hero' },
@@ -57,7 +57,7 @@ export default function Navbar() {
             className="flex items-center gap-2 group"
           >
             <div className="w-8 h-8 rounded-lg bg-fuchsia-500/10 border border-fuchsia-500/30 flex items-center justify-center group-hover:bg-fuchsia-500/20 transition-colors">
-              <Shield size={16} className="text-fuchsia-400" />
+              <Briefcase size={16} className="text-fuchsia-400" />
             </div>
             <span className="text-sm font-semibold text-white tracking-wide hidden sm:block">
               M. Lentini
