@@ -71,7 +71,7 @@ export default function About() {
             <span className="text-fuchsia-400 text-sm font-mono tracking-widest uppercase">Perfil</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Sobre mí & Enfoque</h2>
-          <p className="text-gray-300 max-w-3xl leading-relaxed">
+          <p className="text-gray-300 w-full max-w-none leading-relaxed">
             Licenciada en Administración y Gestión Empresarial (UNSAM) y cursando Contador Público (64% aprobado por
             equivalencias), con más de 14 años de experiencia en administración de personal y coordinación operativa en
             entornos de gran escala. Orientada a roles de Jefatura o Gerencia en RRHH y Operaciones, combinando orden
