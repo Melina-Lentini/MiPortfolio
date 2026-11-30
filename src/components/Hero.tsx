@@ -4,7 +4,7 @@ import { FileText, ChevronDown } from 'lucide-react';
 const roles = [
   'Lic. en Administración y Gestión Empresarial',
   'Supervisora Administrativa',
-  '+15 años en RRHH',
+  '+14 años en RRHH',
   'Contadora Pública en formación',
   'HTB Ambassador & ThreatX Co-Founder',
 ];
