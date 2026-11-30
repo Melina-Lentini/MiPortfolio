@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
-import { Users, GitMerge, TrendingUp, ShieldCheck, Globe, Database, FileSpreadsheet } from 'lucide-react';
+import { Users, GitMerge, TrendingUp, ShieldCheck, Database, FileSpreadsheet } from 'lucide-react';
 
 function useVisible() {
   const ref = useRef<HTMLElement>(null);
@@ -51,12 +51,6 @@ const systemsAndTools = [
 ];
 
 const techAndAnalysis = ['SQL (Métricas)', 'Jira', 'Windows', 'macOS', 'Comunidades Tech'];
-
-const languages = [
-  { name: 'Español', level: 'Nativo' },
-  { name: 'Portugués', level: 'Competencia profesional' },
-  { name: 'Inglés', level: 'Básico (A2)' },
-];
 
 export default function About() {
   const { ref, visible } = useVisible();
@@ -146,29 +140,6 @@ export default function About() {
                   </span>
                 ))}
               </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 3. IDIOMAS */}
-        <div className={`transition-all duration-700 delay-300 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6">
-            <h3 className="text-sm font-mono text-gray-400 uppercase tracking-wider mb-5 flex items-center gap-2">
-              <Globe size={16} className="text-fuchsia-400" />
-              Idiomas
-            </h3>
-            <div className="grid sm:grid-cols-3 gap-4">
-              {languages.map((l) => (
-                <div
-                  key={l.name}
-                  className="flex items-center justify-between p-4 rounded-xl bg-gray-800/40 border border-gray-700/50 hover:border-fuchsia-500/30 transition-colors"
-                >
-                  <span className="text-white text-sm font-medium">{l.name}</span>
-                  <span className="px-2.5 py-1 text-xs rounded-md bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-400 font-mono">
-                    {l.level}
-                  </span>
-                </div>
-              ))}
             </div>
           </div>
         </div>
