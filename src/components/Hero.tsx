@@ -3,7 +3,9 @@ import { FileText, ChevronDown } from 'lucide-react';
 
 const roles = [
   'Lic. en Administración y Gestión Empresarial',
-  'RRHH y Operaciones (+730 personas)',
+  'Supervisora Administrativa',
+  '+15 años en RRHH',
+  'Contadora Pública en formación',
   'HTB Ambassador & ThreatX Co-Founder',
 ];
 
@@ -83,7 +85,7 @@ export default function Hero() {
 
         {/* Bio de impacto */}
         <p className="max-w-2xl mx-auto text-gray-200 text-lg sm:text-xl font-light leading-relaxed mb-8">
-          Licenciada en Administración y Gestión Empresarial con más de 14 años en{' '}
+          Licenciada en Administración y Gestión Empresarial con más de 15 años de trayectoria en{' '}
           <span className="text-white font-medium">RRHH, administración de personal y coordinación operativa</span> en
           gran escala. Articulo gestión de dotación, sistemas y procesos junto a{' '}
           <span className="text-fuchsia-300 font-medium">liderazgo en comunidades tecnológicas</span>.
