@@ -7,12 +7,39 @@ function useVisible() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); obs.unobserve(el); } }, { threshold: 0.1 });
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setVisible(true);
+          obs.unobserve(el);
+        }
+      },
+      { threshold: 0.1 }
+    );
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
   return { ref, visible };
 }
+
+const formalEducation = [
+  {
+    status: 'En curso',
+    period: '2026 — Presente',
+    title: 'Contador Público',
+    institution: 'Universidad Nacional de San Martín (UNSAM)',
+    location: 'San Martín, Buenos Aires, Argentina',
+    note: '64% de la carrera aprobada por equivalencias por título previo.',
+  },
+  {
+    status: 'Graduada',
+    period: '2008 — 2020',
+    title: 'Licenciatura en Administración y Gestión Empresarial',
+    institution: 'Universidad Nacional de San Martín (UNSAM)',
+    location: 'San Martín, Buenos Aires, Argentina',
+    note: null,
+  },
+];
 
 const courses = [
   { label: 'Cloud Solutions Architect Trainee', org: 'InTech MOM LATAM', category: 'Cloud' },
@@ -24,11 +51,11 @@ const courses = [
   { label: 'Desarrollo Web', org: 'Coderhouse', category: 'Dev' },
 ];
 
-const unsamHighlights = [
-  'Administración Empresarial',
-  'Gestión Estratégica',
-  'RRHH & Organización',
-  'Análisis Procesal',
+const coreCompetencies = [
+  'SIU-Mapuche y GEDO / SEE',
+  'Operaciones de RRHH (+730 personas)',
+  'Portugués (Competencia profesional)',
+  'Inglés (A2)',
 ];
 
 export default function Education() {
@@ -47,46 +74,54 @@ export default function Education() {
 
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Educación Formal */}
-          <div className={`transition-all duration-700 delay-100 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <div
+            className={`transition-all duration-700 delay-100 ${
+              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
             <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 h-full flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-6">
                   <GraduationCap size={18} className="text-fuchsia-400" />
-                  <h3 className="text-sm font-mono text-gray-400 uppercase tracking-wider">Educación Formal</h3>
+                  <h3 className="text-sm font-mono text-gray-300 uppercase tracking-wider">Educación Formal</h3>
                 </div>
 
-                <div className="relative pl-5 border-l border-fuchsia-500/30">
-                  <div className="absolute -left-1.5 top-1 w-3 h-3 rounded-full bg-fuchsia-500 border-2 border-gray-950" />
+                <div className="space-y-6 border-l border-fuchsia-500/30 pl-5">
+                  {formalEducation.map((edu) => (
+                    <div key={edu.title} className="relative">
+                      <div className="absolute -left-[26px] top-1 w-3 h-3 rounded-full bg-fuchsia-500 border-2 border-gray-950" />
 
-                  <div className="mb-2 flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-400 text-xs font-medium">
-                      Graduada / Completado
-                    </span>
-                    <div className="flex items-center gap-1 text-gray-500 text-xs font-mono">
-                      <Calendar size={12} />
-                      <span>2008 — 2020</span>
+                      <div className="mb-2 flex items-center gap-2 flex-wrap">
+                        <span className="px-2.5 py-0.5 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-300 text-xs font-medium">
+                          {edu.status}
+                        </span>
+                        <div className="flex items-center gap-1 text-gray-400 text-xs font-mono">
+                          <Calendar size={12} />
+                          <span>{edu.period}</span>
+                        </div>
+                      </div>
+
+                      <h4 className="text-white font-bold text-lg leading-snug">{edu.title}</h4>
+                      <p className="text-fuchsia-400 text-sm font-medium mt-1">{edu.institution}</p>
+                      <p className="text-gray-400 text-xs mt-0.5">{edu.location}</p>
+                      {edu.note && <p className="text-gray-300 text-xs mt-2 leading-relaxed">{edu.note}</p>}
                     </div>
-                  </div>
-
-                  <h4 className="text-white font-bold text-lg leading-snug">
-                    Licenciatura en Administración de Empresas y Gestión Empresarial
-                  </h4>
-                  <p className="text-fuchsia-400 text-sm font-medium mt-1">
-                    Universidad Nacional de San Martín (UNSAM)
-                  </p>
-                  <p className="text-gray-500 text-xs mt-0.5">San Martín, Buenos Aires, Argentina</p>
+                  ))}
                 </div>
               </div>
 
-              {/* Pilares académicos UNSAM */}
+              {/* Sistemas e Idiomas clave */}
               <div className="mt-8 pt-5 border-t border-gray-800/80">
-                <p className="text-xs font-mono text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                <p className="text-xs font-mono text-gray-300 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                   <Award size={14} className="text-fuchsia-400" />
-                  Especialización & Áreas Clave:
+                  Sistemas & Idiomas:
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {unsamHighlights.map(item => (
-                    <span key={item} className="px-2.5 py-1 text-xs rounded-md bg-gray-800/80 border border-gray-700/60 text-gray-300 font-medium">
+                  {coreCompetencies.map((item) => (
+                    <span
+                      key={item}
+                      className="px-2.5 py-1 text-xs rounded-md bg-gray-800/80 border border-gray-700/60 text-gray-200 font-medium"
+                    >
                       {item}
                     </span>
                   ))}
@@ -96,16 +131,23 @@ export default function Education() {
           </div>
 
           {/* Formación Complementaria */}
-          <div className={`transition-all duration-700 delay-200 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <div
+            className={`transition-all duration-700 delay-200 ${
+              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
             <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 h-full flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <BookOpen size={18} className="text-fuchsia-400" />
-                  <h3 className="text-sm font-mono text-gray-400 uppercase tracking-wider">Formación Tecnológica & Cursos</h3>
+                  <h3 className="text-sm font-mono text-gray-300 uppercase tracking-wider">
+                    Formación Tecnológica & Cursos
+                  </h3>
                 </div>
 
-                <p className="text-gray-400 text-xs mb-6 leading-relaxed">
-                  Capacitación continua en plataformas de tecnología, desarrollo de software, análisis de datos y entornos cloud.
+                <p className="text-gray-300 text-xs mb-6 leading-relaxed">
+                  Capacitación continua en herramientas digitales, datos, sistemas y entornos cloud aplicada a la gestión y
+                  articulación operativa.
                 </p>
 
                 <div className="grid sm:grid-cols-2 gap-2.5">
@@ -116,7 +158,7 @@ export default function Education() {
                     >
                       <div>
                         <span className="text-white text-xs font-medium block leading-snug">{c.label}</span>
-                        <span className="text-gray-500 text-[11px] block mt-1">{c.org}</span>
+                        <span className="text-gray-400 text-[11px] block mt-1">{c.org}</span>
                       </div>
                       <span className="self-start mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-fuchsia-500/10 text-fuchsia-300 border border-fuchsia-500/20">
                         {c.category}
