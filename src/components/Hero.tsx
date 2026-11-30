@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { FileText, ChevronDown } from 'lucide-react';
 
 const roles = [
-  'Lic. en Administración de Empresas',
-  'Bug Bounty Hunter & Pentester Jr.',
+  'Lic. en Administración y Gestión Empresarial',
+  'RRHH y Operaciones (+730 personas)',
   'HTB Ambassador & ThreatX Co-Founder',
 ];
 
@@ -55,7 +55,6 @@ export default function Hero() {
           mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}
       >
-
         {/* Profile photo */}
         <div className="relative mx-auto mb-6 w-32 h-32">
           <img
@@ -84,15 +83,17 @@ export default function Hero() {
 
         {/* Bio de impacto */}
         <p className="max-w-2xl mx-auto text-gray-200 text-lg sm:text-xl font-light leading-relaxed mb-8">
-          Licenciada en Administración y profesional de RRHH <span className="text-white font-medium">construyendo mi camino en la Ciberseguridad</span>. 
-          Me formo de manera autodidacta y utilizo el <span className="text-fuchsia-300 font-medium">Bug Bounty</span> como mi campo de entrenamiento práctico y real.
+          Licenciada en Administración y Gestión Empresarial con más de 14 años en{' '}
+          <span className="text-white font-medium">RRHH, administración de personal y coordinación operativa</span> en
+          gran escala. Articulo gestión de dotación, sistemas y procesos junto a{' '}
+          <span className="text-fuchsia-300 font-medium">liderazgo en comunidades tecnológicas</span>.
         </p>
 
         {/* CTA Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
-            href="/CV_MelinaLentini.pdf"
-            download="CV_MelinaLentini.pdf"
+            href="/CV_MelinaLentini_RRHH.pdf"
+            download="CV_MelinaLentini_RRHH.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-fuchsia-500 hover:bg-fuchsia-400 text-white font-medium text-sm transition-all duration-200 shadow-lg shadow-fuchsia-500/25 hover:shadow-fuchsia-500/40 hover:-translate-y-0.5"
@@ -102,7 +103,10 @@ export default function Hero() {
           </a>
           <a
             href="#contact"
-            onClick={e => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+            onClick={(e) => {
+              e.preventDefault();
+              document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+            }}
             className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gray-700 hover:border-fuchsia-500/50 text-gray-300 hover:text-white font-medium text-sm transition-all duration-200 hover:bg-gray-800/50 hover:-translate-y-0.5"
           >
             Contactar
@@ -111,7 +115,11 @@ export default function Hero() {
       </div>
 
       {/* Scroll hint */}
-      <div className={`absolute bottom-8 left-1/2 -translate-x-1/2 transition-all duration-1000 delay-500 ${mounted ? 'opacity-100' : 'opacity-0'}`}>
+      <div
+        className={`absolute bottom-8 left-1/2 -translate-x-1/2 transition-all duration-1000 delay-500 ${
+          mounted ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
         <ChevronDown size={20} className="text-gray-600 animate-bounce" />
       </div>
     </section>
