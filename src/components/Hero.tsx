@@ -60,7 +60,7 @@ export default function Hero() {
         {/* Profile photo */}
         <div className="relative mx-auto mb-6 w-32 h-32">
           <img
-            src="/images/IMG_0393.jpeg"
+            src="/images/Mel.png"
             alt="Melina Noelia Lentini"
             className="w-32 h-32 rounded-2xl object-cover border border-fuchsia-500/40 shadow-xl shadow-fuchsia-500/10"
           />
