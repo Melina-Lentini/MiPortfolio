@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
-import { GraduationCap, BookOpen, Calendar, Award } from 'lucide-react';
+import { GraduationCap, BookOpen, Calendar, Globe } from 'lucide-react';
 
 function useVisible() {
   const ref = useRef<HTMLElement>(null);
@@ -51,11 +51,10 @@ const courses = [
   { label: 'Desarrollo Web', org: 'Coderhouse', category: 'Dev' },
 ];
 
-const coreCompetencies = [
-  'SIU-Mapuche y GEDO / SEE',
-  'Microsoft Office',
-  'Portugués (Competencia profesional)',
-  'Inglés (A2)',
+const languages = [
+  { name: 'Español', level: 'Nativo' },
+  { name: 'Portugués', level: 'Competencia profesional' },
+  { name: 'Inglés', level: 'Básico (A2)' },
 ];
 
 export default function Education() {
@@ -110,19 +109,19 @@ export default function Education() {
                 </div>
               </div>
 
-              {/* Sistemas e Idiomas clave */}
+              {/* Idiomas */}
               <div className="mt-8 pt-5 border-t border-gray-800/80">
                 <p className="text-xs font-mono text-gray-300 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                  <Award size={14} className="text-fuchsia-400" />
-                  Sistemas & Idiomas:
+                  <Globe size={14} className="text-fuchsia-400" />
+                  Idiomas:
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {coreCompetencies.map((item) => (
+                  {languages.map((lang) => (
                     <span
-                      key={item}
+                      key={lang.name}
                       className="px-2.5 py-1 text-xs rounded-md bg-gray-800/80 border border-gray-700/60 text-gray-200 font-medium"
                     >
-                      {item}
+                      {lang.name} ({lang.level})
                     </span>
                   ))}
                 </div>
