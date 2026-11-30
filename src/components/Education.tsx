@@ -131,3 +131,46 @@ export default function Education() {
           </div>
 
           {/* Formación Complementaria */}
+          <div
+            className={`transition-all duration-700 delay-200 ${
+              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
+            <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 h-full flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <BookOpen size={18} className="text-fuchsia-400" />
+                  <h3 className="text-sm font-mono text-gray-300 uppercase tracking-wider">
+                    Formación Tecnológica & Cursos
+                  </h3>
+                </div>
+
+                <p className="text-gray-300 text-xs mb-6 leading-relaxed">
+                  Capacitación continua en herramientas digitales, datos, sistemas y entornos cloud aplicada a la gestión y
+                  articulación operativa.
+                </p>
+
+                <div className="grid sm:grid-cols-2 gap-2.5">
+                  {courses.map((c, i) => (
+                    <div
+                      key={i}
+                      className="p-3 rounded-xl bg-gray-800/40 border border-gray-700/50 hover:border-fuchsia-500/30 transition-all duration-200 flex flex-col justify-between"
+                    >
+                      <div>
+                        <span className="text-white text-xs font-medium block leading-snug">{c.label}</span>
+                        <span className="text-gray-400 text-[11px] block mt-1">{c.org}</span>
+                      </div>
+                      <span className="self-start mt-2 px-2 py-0.5 rounded text-[10px] font-mono bg-fuchsia-500/10 text-fuchsia-300 border border-fuchsia-500/20">
+                        {c.category}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
