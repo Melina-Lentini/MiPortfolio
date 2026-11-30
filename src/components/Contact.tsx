@@ -72,4 +72,100 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={ref as React.RefObject<HTMLElement>} className="py-24 px-4">
-      <div className="max-w-6xl
+      <div className="max-w-6xl mx-auto">
+        <div className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <div className="flex items-center gap-3 mb-3">
+            <div className="w-8 h-px bg-fuchsia-500" />
+            <span className="text-fuchsia-400 text-sm font-mono tracking-widest uppercase">Contacto</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Hablemos</h2>
+          <p className="text-gray-300 mb-12 max-w-xl leading-relaxed">
+            Si querés charlar conmigo, escribime por mail o conectemos por LinkedIn.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-6 items-start">
+          {/* Contact info */}
+          <div
+            className={`space-y-4 transition-all duration-700 delay-100 ${
+              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
+            {contactItems.map((item) => (
+              <div
+                key={item.label}
+                className={`flex items-center gap-4 p-4 rounded-xl border transition-all duration-200 ${colorMap[item.color]}`}
+              >
+                <div
+                  className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                    item.color !== 'gray' ? 'bg-fuchsia-500/10' : 'bg-gray-700/50'
+                  }`}
+                >
+                  <item.icon size={18} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-gray-400 mb-0.5">{item.label}</p>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target={item.href.startsWith('http') ? '_blank' : undefined}
+                      rel="noopener noreferrer"
+                      className="text-sm text-white hover:text-fuchsia-300 transition-colors truncate block"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className="text-sm text-white">{item.value}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Comunidades */}
+          <div
+            className={`transition-all duration-700 delay-200 ${
+              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
+            <div className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800">
+              <p className="text-xs font-mono text-gray-400 uppercase tracking-wider mb-4">Comunidades & Enlaces</p>
+              <div className="space-y-3">
+                {communityAndProfiles.map((p) => (
+                  <a
+                    key={p.label}
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex items-center gap-3 p-3.5 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 group ${colorMap[p.color]}`}
+                  >
+                    <span className="px-2 py-0.5 text-xs font-mono rounded font-bold">{p.badge}</span>
+                    <span className="text-sm text-gray-200 group-hover:text-white transition-colors">{p.label}</span>
+                    <ExternalLink size={12} className="ml-auto opacity-70 group-hover:opacity-100 transition-opacity" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="max-w-6xl mx-auto mt-16 pt-8 border-t border-gray-800/60">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <Briefcase size={16} className="text-fuchsia-400" />
+            <span className="text-gray-400 text-sm">
+              Melina Noelia Lentini — Portfolio 2026
+            </span>
+          </div>
+          <div className="flex items-center gap-4 text-gray-400 text-xs">
+            <a href="mailto:melina.lentini@icloud.com" className="hover:text-white transition-colors">
+              melina.lentini@icloud.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
