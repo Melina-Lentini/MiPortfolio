@@ -122,4 +122,12 @@ export default function Hero() {
 
       {/* Scroll hint */}
       <div
-        className={`absolute bottom-8 left-1/2`}
+        className={`absolute bottom-8 left-1/2 -translate-x-1/2 transition-all duration-1000 delay-500 ${
+          mounted ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        <ChevronDown size={20} className="text-gray-600 animate-bounce" />
+      </div>
+    </section>
+  );
+}
