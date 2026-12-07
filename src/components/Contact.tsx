@@ -50,7 +50,7 @@ const communityAndProfiles = [
   {
     label: 'Hack The Box — Embajadora',
     badge: 'HTB',
-    href: 'https://app.hackthebox.com/public/users/514482',
+    href: 'https://app.hackthebox.com/profile/514482',
     color: 'fuchsia',
   },
   {
@@ -71,12 +71,22 @@ export default function Contact() {
   const { ref, visible } = useVisible();
 
   return (
-    <section id="contact" ref={ref as React.RefObject<HTMLElement>} className="py-24 px-4">
+    <section
+      id="contact"
+      ref={ref as React.RefObject<HTMLElement>}
+      className="scroll-mt-20 py-24 px-4"
+    >
       <div className="max-w-6xl mx-auto">
-        <div className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+        <div
+          className={`transition-all duration-700 ${
+            visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <div className="flex items-center gap-3 mb-3">
             <div className="w-8 h-px bg-fuchsia-500" />
-            <span className="text-fuchsia-400 text-sm font-mono tracking-widest uppercase">Contacto</span>
+            <span className="text-fuchsia-400 text-sm font-mono tracking-widest uppercase">
+              Contacto
+            </span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Hablemos</h2>
           <p className="text-gray-300 mb-12 max-w-xl leading-relaxed">
@@ -94,7 +104,9 @@ export default function Contact() {
             {contactItems.map((item) => (
               <div
                 key={item.label}
-                className={`flex items-center gap-4 p-4 rounded-xl border transition-all duration-200 ${colorMap[item.color]}`}
+                className={`flex items-center gap-4 p-4 rounded-xl border transition-all duration-200 ${
+                  colorMap[item.color]
+                }`}
               >
                 <div
                   className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
@@ -129,7 +141,9 @@ export default function Contact() {
             }`}
           >
             <div className="p-6 rounded-2xl bg-gray-900/50 border border-gray-800">
-              <p className="text-xs font-mono text-gray-400 uppercase tracking-wider mb-4">Comunidades & Enlaces</p>
+              <p className="text-xs font-mono text-gray-400 uppercase tracking-wider mb-4">
+                Comunidades & Enlaces
+              </p>
               <div className="space-y-3">
                 {communityAndProfiles.map((p) => (
                   <a
@@ -137,11 +151,18 @@ export default function Contact() {
                     href={p.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex items-center gap-3 p-3.5 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 group ${colorMap[p.color]}`}
+                    className={`flex items-center gap-3 p-3.5 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 group ${
+                      colorMap[p.color]
+                    }`}
                   >
                     <span className="px-2 py-0.5 text-xs font-mono rounded font-bold">{p.badge}</span>
-                    <span className="text-sm text-gray-200 group-hover:text-white transition-colors">{p.label}</span>
-                    <ExternalLink size={12} className="ml-auto opacity-70 group-hover:opacity-100 transition-opacity" />
+                    <span className="text-sm text-gray-200 group-hover:text-white transition-colors">
+                      {p.label}
+                    </span>
+                    <ExternalLink
+                      size={12}
+                      className="ml-auto opacity-70 group-hover:opacity-100 transition-opacity"
+                    />
                   </a>
                 ))}
               </div>
@@ -151,7 +172,7 @@ export default function Contact() {
       </div>
 
       {/* Footer */}
-      <div className="max-w-6xl mx-auto mt-16 pt-8 border-t border-gray-800/60">
+      <footer className="max-w-6xl mx-auto mt-16 pt-8 border-t border-gray-800/60">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Briefcase size={16} className="text-fuchsia-400" />
@@ -160,12 +181,15 @@ export default function Contact() {
             </span>
           </div>
           <div className="flex items-center gap-4 text-gray-400 text-xs">
-            <a href="mailto:melina.lentini@icloud.com" className="hover:text-white transition-colors">
+            <a
+              href="mailto:melina.lentini@icloud.com"
+              className="hover:text-white transition-colors"
+            >
               melina.lentini@icloud.com
             </a>
           </div>
         </div>
-      </div>
+      </footer>
     </section>
   );
 }
