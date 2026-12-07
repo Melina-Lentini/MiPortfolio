@@ -3,8 +3,8 @@ import { FileText, ChevronDown } from 'lucide-react';
 
 const roles = [
   'Lic. en Administración y Gestión Empresarial',
-  'Supervisora Administrativa',
-  '+14 años en RRHH',
+  'Supervisora Administrativa · +14 años en RR. HH.',
+  'Administración de Personal & Procesos',
   'Contadora Pública en formación',
   'HTB Ambassador & ThreatX Co-Founder',
 ];
@@ -23,10 +23,10 @@ export default function Hero() {
     const current = roles[roleIndex];
     if (typing) {
       if (displayed.length < current.length) {
-        const t = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 45);
+        const t = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 50);
         return () => clearTimeout(t);
       } else {
-        const t = setTimeout(() => setTyping(false), 2000);
+        const t = setTimeout(() => setTyping(false), 2100);
         return () => clearTimeout(t);
       }
     } else {
@@ -57,14 +57,19 @@ export default function Hero() {
           mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}
       >
-        {/* Profile photo */}
-        <div className="relative mx-auto mb-6 w-32 h-32">
-          <img
-            src="/images/Mel.png"
-            alt="Melina Noelia Lentini"
-            className="w-32 h-32 rounded-full object-cover border border-fuchsia-500/40 shadow-xl shadow-fuchsia-500/10"
+        {/* Profile photo con borde circular ajustado */}
+        <div className="relative mx-auto mb-6 w-36 h-36">
+          <div className="w-full h-full rounded-full p-[3px] bg-gradient-to-tr from-fuchsia-500 via-pink-400 to-fuchsia-300 shadow-xl shadow-fuchsia-500/20">
+            <img
+              src="/images/Mel.png"
+              alt="Melina Noelia Lentini"
+              className="w-full h-full rounded-full object-cover object-top bg-gray-950"
+            />
+          </div>
+          <span
+            aria-hidden="true"
+            className="absolute bottom-2 right-2 w-4 h-4 rounded-full bg-fuchsia-500 ring-2 ring-gray-950"
           />
-          <div className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-fuchsia-500 border-2 border-gray-950" />
         </div>
 
         {/* Name */}
@@ -77,7 +82,7 @@ export default function Hero() {
 
         {/* Typewriter role */}
         <div className="h-8 sm:h-10 mb-6 flex items-center justify-center">
-          <p className="text-base sm:text-lg text-fuchsia-400 font-mono font-medium">
+          <p aria-live="off" className="text-base sm:text-lg text-fuchsia-400 font-mono font-medium">
             {displayed}
             <span className="animate-pulse">|</span>
           </p>
@@ -85,17 +90,16 @@ export default function Hero() {
 
         {/* Bio de impacto */}
         <p className="max-w-2xl mx-auto text-gray-200 text-lg sm:text-xl font-light leading-relaxed mb-8">
-          Licenciada en Administración y Gestión Empresarial con más de 14 años de trayectoria en{' '}
-          <span className="text-white font-medium">RRHH, administración de personal y coordinación operativa</span> en
-          gran escala. Articulo gestión de dotación, sistemas y procesos junto a{' '}
-          <span className="text-fuchsia-300 font-medium">liderazgo en comunidades tecnológicas</span>.
+          Licenciada en Administración y Gestión Empresarial con más de 14 años en{' '}
+          <span className="text-white font-medium">RR. HH., administración de personal y coordinación operativa</span> a
+          gran escala. Combino rigor de procesos, sistemas y base contable con{' '}
+          <span className="text-fuchsia-300 font-medium">ciberseguridad y liderazgo en comunidades tech</span>.
         </p>
 
         {/* CTA Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href="/CV_MelinaLentini_RRHH.pdf"
-            download="CV_MelinaLentini_RRHH.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-fuchsia-500 hover:bg-fuchsia-400 text-white font-medium text-sm transition-all duration-200 shadow-lg shadow-fuchsia-500/25 hover:shadow-fuchsia-500/40 hover:-translate-y-0.5"
@@ -118,12 +122,4 @@ export default function Hero() {
 
       {/* Scroll hint */}
       <div
-        className={`absolute bottom-8 left-1/2 -translate-x-1/2 transition-all duration-1000 delay-500 ${
-          mounted ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
-        <ChevronDown size={20} className="text-gray-600 animate-bounce" />
-      </div>
-    </section>
-  );
-}
+        className={`absolute bottom-8 left-1/2
