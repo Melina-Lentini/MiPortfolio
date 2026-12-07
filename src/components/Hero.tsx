@@ -122,4 +122,4 @@ export default function Hero() {
 
       {/* Scroll hint */}
       <div
-        className={`absolute bottom-8 left-1/2
+        className={`absolute bottom-8 left-1/2`}
