@@ -50,31 +50,45 @@ const systemsAndTools = [
   { icon: FileSpreadsheet, label: 'GEDO / SEE & Office', desc: 'Expediente electrónico, planillas y reportes' },
 ];
 
-const techAndAnalysis = ['SQL (Métricas)', 'Jira', 'Windows', 'macOS', 'Comunidades Tech'];
+const techAndAnalysis = ['SQL (Métricas)', 'Jira', 'Windows', 'macOS'];
 
 export default function About() {
   const { ref, visible } = useVisible();
 
   return (
-    <section id="about" ref={ref as React.RefObject<HTMLElement>} className="py-24 px-4">
+    <section
+      id="about"
+      ref={ref as React.RefObject<HTMLElement>}
+      className="scroll-mt-20 py-24 px-4"
+    >
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Encabezado */}
-        <div className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+        <div
+          className={`transition-all duration-700 ${
+            visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <div className="flex items-center gap-3 mb-3">
             <div className="w-8 h-px bg-fuchsia-500" />
-            <span className="text-fuchsia-400 text-sm font-mono tracking-widest uppercase">Perfil</span>
+            <span className="text-fuchsia-400 text-sm font-mono tracking-widest uppercase">
+              Perfil
+            </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Sobre mí & Enfoque</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Sobre mí &amp; Enfoque</h2>
           <p className="text-gray-300 w-full max-w-none leading-relaxed">
             Licenciada en Administración y Gestión Empresarial (UNSAM) y cursando Contador Público (64% aprobado por
-            equivalencias), con más de 14 años de experiencia en administración de personal y coordinación operativa en
-            entornos de gran escala. Orientada a roles de Jefatura o Gerencia en RRHH y Operaciones, combinando orden
-            normativo, digitalización de procesos junto a TIC y liderazgo en comunidades tecnológicas.
+            equivalencias), con más de 14 años de experiencia en RR. HH., administración de personal y coordinación
+            operativa en entornos de gran escala. Combino orden normativo, criterio contable y digitalización de
+            procesos junto a TIC con participación activa en ciberseguridad y comunidades tecnológicas.
           </p>
         </div>
 
         {/* 1. GESTIÓN Y LIDERAZGO */}
-        <div className={`transition-all duration-700 delay-100 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+        <div
+          className={`transition-all duration-700 delay-100 ${
+            visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6">
             <h3 className="text-sm font-mono text-gray-400 uppercase tracking-wider mb-5">
               Gestión, Liderazgo y Operación
@@ -100,16 +114,22 @@ export default function About() {
         </div>
 
         {/* 2. SISTEMAS, PROCESOS Y HERRAMIENTAS */}
-        <div className={`transition-all duration-700 delay-200 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+        <div
+          className={`transition-all duration-700 delay-200 ${
+            visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <div className="bg-gradient-to-br from-fuchsia-950/30 to-gray-900/50 border border-fuchsia-500/20 rounded-2xl p-6">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-8 h-8 rounded-lg bg-fuchsia-500/15 border border-fuchsia-500/30 flex items-center justify-center">
                 <Database size={16} className="text-fuchsia-400" />
               </div>
               <div>
-                <h3 className="text-white font-semibold text-base">Sistemas, Datos y Entorno Operativo</h3>
+                <h3 className="text-white font-semibold text-base">
+                  Sistemas, Datos y Entorno Operativo
+                </h3>
                 <p className="text-gray-400 text-xs">
-                  Gestión documental, soporte a procesos y articulación con tecnología y comunidades
+                  Gestión documental, soporte a procesos y trabajo colaborativo con áreas técnicas
                 </p>
               </div>
             </div>
