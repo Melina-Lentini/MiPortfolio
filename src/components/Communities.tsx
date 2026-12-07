@@ -33,8 +33,11 @@ const communities = [
     description:
       'Representación oficial en Argentina impulsando el desarrollo de talento, la capacitación continua y la articulación entre referentes locales y la red internacional.',
     highlights: [
-      { icon: Users, text: 'Coordinación integral de meetups presenciales y virtuales y workshops' },
-      { icon: Handshake, text: 'Articulación con otras comunidades (ThreatX Security, Bug Bounty Girls Club) y gestión de becas/vouchers' },
+      { icon: Users, text: 'Coordinación integral de workshops y meetups presenciales y virtuales' },
+      {
+        icon: Handshake,
+        text: 'Articulación con otras comunidades (ThreatX Security, Bug Bounty Girls Club) y gestión de becas/vouchers',
+      },
       { icon: Network, text: 'Vinculación con embajadores internacionales y referentes del ecosistema' },
       { icon: Award, text: 'Impulso al aprendizaje colaborativo y participación en instancias prácticas' },
     ],
@@ -55,7 +58,7 @@ const communities = [
       { icon: Handshake, text: 'Estrategia institucional y gestión de alianzas con sponsors y empresas' },
       { icon: Users, text: 'Coordinación de equipos multidisciplinarios de colaboradores' },
       { icon: Calendar, text: 'Planificación y ejecución de eventos presenciales y online' },
-      { icon: Award, text: 'Gestión de licencias, beneficios y espacios de networking profesional' },
+      { icon: Award, text: 'Gestión de becas, accesos a plataformas y espacios de networking profesional' },
     ],
     badge: { label: 'Co-Fundadora', color: 'pink' },
     accentColor: 'pink',
@@ -67,14 +70,26 @@ export default function Communities() {
   const { ref, visible } = useVisible();
 
   return (
-    <section id="communities" ref={ref as React.RefObject<HTMLElement>} className="py-24 px-4">
+    <section
+      id="communities"
+      ref={ref as React.RefObject<HTMLElement>}
+      className="scroll-mt-20 py-24 px-4"
+    >
       <div className="max-w-6xl mx-auto">
-        <div className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+        <div
+          className={`transition-all duration-700 ${
+            visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <div className="flex items-center gap-3 mb-3">
             <div className="w-8 h-px bg-fuchsia-500" />
-            <span className="text-fuchsia-400 text-sm font-mono tracking-widest uppercase">Comunidad</span>
+            <span className="text-fuchsia-400 text-sm font-mono tracking-widest uppercase">
+              Comunidad
+            </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Comunidades & Liderazgo</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            Comunidades & Liderazgo
+          </h2>
           <p className="text-gray-300 mb-12 max-w-2xl leading-relaxed">
             Construcción de comunidades, gestión de alianzas, coordinación de equipos y generación de espacios de
             desarrollo profesional en el ecosistema tecnológico.
@@ -87,7 +102,9 @@ export default function Communities() {
             return (
               <div
                 key={c.id}
-                className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                className={`transition-all duration-700 ${
+                  visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                }`}
                 style={{ transitionDelay: `${idx * 150}ms` }}
               >
                 <div
@@ -137,6 +154,7 @@ export default function Communities() {
                           href={c.href}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`Visitar ${c.name}`}
                           className={`p-2 rounded-lg border transition-colors ${
                             isFuchsia
                               ? 'border-fuchsia-500/20 text-fuchsia-400 hover:bg-fuchsia-500/10'
@@ -155,7 +173,11 @@ export default function Communities() {
                     </div>
 
                     {/* Tagline */}
-                    <p className={`text-sm font-medium mb-3 ${isFuchsia ? 'text-fuchsia-300' : 'text-pink-300'}`}>
+                    <p
+                      className={`text-sm font-medium mb-3 ${
+                        isFuchsia ? 'text-fuchsia-300' : 'text-pink-300'
+                      }`}
+                    >
                       {c.tagline}
                     </p>
 
@@ -164,12 +186,18 @@ export default function Communities() {
 
                     {/* Highlights */}
                     <div className="space-y-2.5">
-                      <h4 className="text-xs font-mono text-gray-400 uppercase tracking-wider">Actividades clave</h4>
+                      <h4 className="text-xs font-mono text-gray-400 uppercase tracking-wider">
+                        Actividades clave
+                      </h4>
                       {c.highlights.map((h, i) => (
                         <div key={i} className="flex items-start gap-2.5 text-sm text-gray-300">
                           <h.icon
                             size={14}
-                            className={`mt-1 ${isFuchsia ? 'text-fuchsia-400 flex-shrink-0' : 'text-pink-400 flex-shrink-0'}`}
+                            className={`mt-1 ${
+                              isFuchsia
+                                ? 'text-fuchsia-400 flex-shrink-0'
+                                : 'text-pink-400 flex-shrink-0'
+                            }`}
                           />
                           <span>{h.text}</span>
                         </div>
